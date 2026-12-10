@@ -51,14 +51,12 @@ class _AuthPageState extends State<AuthPage> with SingleTickerProviderStateMixin
         fit: StackFit.expand,
         children: [
           const PucaraBackground(),
-          AnimatedPadding(
-            duration: const Duration(milliseconds: 180),
-            padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom * 0.15),
-            child: SafeArea(
+          SafeArea(
               child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SizedBox(height: keyboardOpen ? 6 : 10),
+                if (!keyboardOpen) ...[
                 FadeInDown(
                   duration: const Duration(milliseconds: 700),
                   child: const Padding(
@@ -74,7 +72,7 @@ class _AuthPageState extends State<AuthPage> with SingleTickerProviderStateMixin
                     ),
                   ),
                 ),
-                SizedBox(height: keyboardOpen ? 10 : 20),
+                SizedBox(height: 20),
                 FadeIn(
                   delay: const Duration(milliseconds: 120),
                   child: Padding(
@@ -103,17 +101,17 @@ class _AuthPageState extends State<AuthPage> with SingleTickerProviderStateMixin
                         Text(
                           'Accede a tu panel operativo',
                           style: TextStyle(
-                            fontSize: keyboardOpen ? 24 : 30,
+                            fontSize: 30,
                             fontWeight: FontWeight.w800,
                             color: Colors.white,
                             height: 1.05,
                           ),
                         ),
-                        SizedBox(height: keyboardOpen ? 4 : 8),
+                        SizedBox(height: 8),
                         Text(
                           'Consulta pronósticos, variables ambientales y alertas con el mismo estilo visual del panel PUCARÁ.',
                           style: TextStyle(
-                            fontSize: keyboardOpen ? 13 : 14,
+                            fontSize: 14,
                             color: PucaraColors.textSecondary,
                             height: 1.45,
                           ),
@@ -122,6 +120,7 @@ class _AuthPageState extends State<AuthPage> with SingleTickerProviderStateMixin
                     ),
                   ),
                 ),
+                ],
                 SizedBox(height: keyboardOpen ? 12 : 22),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -176,7 +175,6 @@ class _AuthPageState extends State<AuthPage> with SingleTickerProviderStateMixin
               ],
             ),
           ),
-          ),
         ],
       ),
     );
@@ -185,6 +183,7 @@ class _AuthPageState extends State<AuthPage> with SingleTickerProviderStateMixin
   // Formulario de login
   Widget _buildLoginForm(AuthController controller) {
     return SingleChildScrollView(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       child: Padding(
         padding: const EdgeInsets.only(top: 4),
         child: Column(
@@ -301,6 +300,7 @@ class _AuthPageState extends State<AuthPage> with SingleTickerProviderStateMixin
   // Formulario de registro
   Widget _buildRegisterForm(AuthController controller) {
     return SingleChildScrollView(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       child: Padding(
         padding: const EdgeInsets.only(top: 4),
         child: Column(
